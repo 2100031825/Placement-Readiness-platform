@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-50 antialiased;
+}
+
+.circular-progress {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.circular-progress__value {
+  stroke-dasharray: 301.6;
+  stroke-dashoffset: 301.6;
+  animation: progress-fill 1s ease-out forwards;
+}
+
+@keyframes progress-fill {
+  to {
+    stroke-dashoffset: var(--progress-offset);
+  }
+}
+
